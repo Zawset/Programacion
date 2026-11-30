@@ -96,7 +96,13 @@ public class GestionNotas {
 
         // 14. Obtener la nota de una posición
         System.out.println("\n=== CONSULTAR NOTA POR POSICIÓN ===");
-        System.out.println(obtenerNota(notas, 3));
+        double notaConsulta = 0;
+        notaConsulta = obtenerNota(notas, 3);
+        if (notaConsulta == -1){
+            System.out.println("La posición es incorrecta");
+        }else {
+            System.out.println(notaConsulta);
+        }
 
     }
 
@@ -163,14 +169,14 @@ public class GestionNotas {
     //EJERCICIO 7
     static boolean todosAprobados(double[] notas) {
         int cont = 0;
-        while (cont < notas.length && notas[cont] >= 5){
-                cont++;
+        while (cont < notas.length && notas[cont] >= 5) {
+            cont++;
         }
         return cont >= notas.length;
     }
 
     //EJERCICIO 8
-    static int buscarAlumno(String[] alumnos, String objetivo){
+    static int buscarAlumno(String[] alumnos, String objetivo) {
         int i = 0;
         while (i < alumnos.length && !alumnos[i].equalsIgnoreCase(objetivo)) {
             i++;
@@ -182,17 +188,17 @@ public class GestionNotas {
     }
 
     //EJERCICIO 9
-    static double consultarNota(String[] alumnos, double[] notas, String objetivo){
+    static double consultarNota(String[] alumnos, double[] notas, String objetivo) {
         int i = 0;
         i = buscarAlumno(alumnos, objetivo);
-        if (i != -1){
+        if (i != -1) {
             return notas[i];
         }
         return -1;
     }
 
     //EJERCICIO 10
-    static boolean modificarNota(String[] alumnos, double[] notas, String objetivo, double notaNueva){
+    static boolean modificarNota(String[] alumnos, double[] notas, String objetivo, double notaNueva) {
         int pos = 0;
         pos = buscarAlumno(alumnos, objetivo);
         if (pos != -1) {
@@ -203,10 +209,10 @@ public class GestionNotas {
     }
 
     //EJERCICIO 11
-    static void incrementarNotas(double[] notas, double incremento){
+    static void incrementarNotas(double[] notas, double incremento) {
         for (int i = 0; i < notas.length; i++) {
             notas[i] += incremento;
-            if (notas[i] > 10){
+            if (notas[i] > 10) {
                 notas[i] = 10;
             }
         }
@@ -214,11 +220,14 @@ public class GestionNotas {
 
     //EJERCICIO 12
     static double porcentajeAprobados(double[] notas) {
-            return (double) contarAprobados(notas) / notas.length * 100;
+        if (notas.length == 0) {
+            return 0;
+        }
+        return (double) contarAprobados(notas) / notas.length * 100;
     }
 
     //EJERCICIO 13
-    static int contarSuperiores(double[] notas, int minima){
+    static int contarSuperiores(double[] notas, int minima) {
         int cont = 0;
         for (double nota : notas) {
             if (nota >= minima) {
@@ -229,7 +238,10 @@ public class GestionNotas {
     }
 
     //EJERCICIO 14
-    static String obtenerNota(double[] notas, int posicion){
-        return "La nota en la posición " + posicion + " es: " + notas[posicion];
+    static double obtenerNota(double[] notas, int posicion) {
+        if (posicion < 0 || posicion >= notas.length){
+            return -1;
+        }
+        return notas[posicion];
     }
 }
