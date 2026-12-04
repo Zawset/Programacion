@@ -11,7 +11,9 @@ public class Ejercicios {
 //        ejercicio4();
 //        ejercicio5();
 //        ejercicio6();
-        ejercicio7();
+//        ejercicio7();
+//        ejercicio8();
+        ejercicio9();
     }
 
     /*  EJERCICIO 1
@@ -86,12 +88,13 @@ public class Ejercicios {
             for (int i = num; i >= 0; i--) {
                 System.out.println(i);
             }
-        }while (num != 0);
+        } while (num != 0);
     }
+
     /*  EJERCICIO 5
     Crea un programa que, dado o seguinte código, amose en pantalla os produtos dos que hai máis cantidade.
      */
-    public static void ejercicio5(){
+    public static void ejercicio5() {
         System.out.println("\nEJERCICIO 5\n");
 
         String[] produtos = {"Pan", "Leite", "Iogures", "Aceite"};
@@ -99,12 +102,12 @@ public class Ejercicios {
         // Completar…
         int mayor = Integer.MIN_VALUE;
         for (int i = 0; i < produtos.length; i++) {
-            if (cantidades[i] > mayor){
+            if (cantidades[i] > mayor) {
                 mayor = cantidades[i];
             }
         }
         for (int i = 0; i < produtos.length; i++) {
-            if (cantidades[i] == mayor){
+            if (cantidades[i] == mayor) {
                 System.out.println(produtos[i] + " tiene " + cantidades[i]);
             }
         }
@@ -121,7 +124,8 @@ public class Ejercicios {
         O programa debe funcionar con eses arrays pero tamén con outros (máis grandes, outras cantidades...).
          */
     }
-    public static void ejercicio6(){
+
+    public static void ejercicio6() {
         System.out.println("\nEJERCICIO 6\n");
         String[] produtos = {"Pan", "Leite", "Iogures", "Aceite"};
         int[] cantidades = {0, 2, 3, 4};
@@ -133,19 +137,20 @@ public class Ejercicios {
         System.out.print("Que produto buscas: ");
         busqueda = sc.nextLine();
         int puesto = 0;
-        while (puesto < produtos.length && !busqueda.equalsIgnoreCase(produtos[puesto])){
+        while (puesto < produtos.length && !busqueda.equalsIgnoreCase(produtos[puesto])) {
             puesto++;
         }
-        if (puesto == produtos.length){
+        if (puesto == produtos.length) {
             System.out.println("Produto non atopado");
-        }else {
+        } else {
             do {
                 System.out.println("Nueva cantidad para " + produtos[puesto]);
                 cantidades[puesto] = sc.nextInt();
-            }while (cantidades[puesto] < 0 || cantidades[puesto] > 100);
+            } while (cantidades[puesto] < 0 || cantidades[puesto] > 100);
             System.out.println("Cantidad modificada");
         }
     }
+
     /*  EJERCICIO 7
     Crea un programa, que dado o seguinte código:
     1.  Solicite o nome de varios produtos que se desexan mercar, (“FIN”) para rematar.
@@ -158,12 +163,79 @@ public class Ejercicios {
     7.  Ao final, o programa amosará a cantidade a pagar (o array “prezos” contén o prezo por unidade de cada produto).
     8.  O programa debe funcionar con eses arrays pero tamén con outros (máis grandes, outras cantidades...).
      */
-    public static void ejercicio7(){
+    public static void ejercicio7() {
         String[] produtos = {"Pan", "Leite", "Iogures", "Aceite"};
         int[] cantidades = {0, 2, 3, 4};
         double[] prezos = {1.05, 1.12, 0.35, 7.50};
 
 // Completar...
+        String busqueda;
+        int puesto = 0, unidades;
+        double total = 0;
+        Scanner sc = new Scanner(System.in);
+        do {
+            System.out.print("Escriba el producto que desee (FIN para rematar): ");
+            busqueda = sc.nextLine();
+            if (!busqueda.equalsIgnoreCase("FIN")) {
+                while (puesto < produtos.length && !busqueda.equalsIgnoreCase(produtos[puesto])) {
+                    puesto++;
+                }
+                if (puesto == produtos.length) {
+                    System.out.println("Produto non atopado");
+                } else {
+                    do {
+                        System.out.println("Cuantas unidades quieres de: " + produtos[puesto] + " (0 para cancelar)");
+                        unidades = sc.nextInt();
+                        sc.nextLine();
+                        if (unidades < 0 || unidades > cantidades[puesto]) {
+                            System.out.println("Cantidade no válida");
+                        }
+                    } while (unidades < 0 || unidades > cantidades[puesto]);
+                    cantidades[puesto] = cantidades[puesto] - unidades;
+                    total += (prezos[puesto] * unidades);
+                    System.out.println("Añadido al carrito");
+                }
+            }
+        } while (!busqueda.equalsIgnoreCase("FIN"));
+        System.out.println("Total a pagar: " + total + "€");
+    }
+    /*  EJERCICIO 8
+    Dado o seguinte código, fai un programa que analice o String “listaClientes” e complete o array “tablaClientes”.
+
+        1. O String “listaClientes” é unha cadea de texto, dunha soa liña onde aparecen os datos de varios clientes: nome,
+        2. identificador e email. Para separar os clientes emprégase o carácter   ;   e para separar os datos de cada cliente, emprégase o carácter,
+        3. O programa debe funcionar con ese String pero tamén con outros (máis clientes...).
+        4. No array “tablaClientes” gardaranse os datos de cada cliente. Un cliente por fila, un dato por columna. Tantas filas como clientes, e 3 columnas (nome, identificador e email);
+        5. O nome e os apelidos gardaranse na primeira columna, en maiúsculas. O identificador na segunda columna, e o email en minúsculas na terceira columna.
+        6. Amosar o contido da táboa.
+        7. Extra: no caso do nome e apelidos, gardar a primeira letra de cada palabra en maiúsculas e o resto en minúsculas. Pode haber nomes compostos e varios apelidos
+     */
+    public static void ejercicio8(){
+        String listaClientes = "juan garcía, 1234, juan@gmail.com;" +
+                "María pérez, 5678, maria@gmail.com";
+
+        String[][] tablaClientes;
+
+        // Completar...
+
+
+    }
+    /*  EJERCICIO 9
+    Fai un programa que no método main declare un array de enteiros e chame a un método:
+        1.O método recibirá dous parámetros: o array e un número enteiro (valor) .
+        2.O método encherá o array con números aleatorios comprendidos entre o número 0 e o valor que recibiu por parámetro.
+        3.O método tamén retornará o número de ceros que se gardaron no array.
+        4.O main chamará a ese método e amosará en pantalla o valor retornado e o número de ceros que contén o array.
+
+     */
+    public static void ejercicio9(){
+        int[] array = new int[10];
+        int num = 20
+
+        rellenarArray(array, num);
+    }
+
+    public static void rellenarArray(int[] array, int maximo){
 
     }
 }
